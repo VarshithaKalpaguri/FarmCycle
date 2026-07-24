@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}Farmer Dashboard{% endblock %}
+
+{% block content %}
+<section class="dashboard-page">
+  <div class="container">
+
+    <div class="dashboard-header">
+      <h1>Welcome back, {{ current_user.username }}</h1>
+      <p>Manage your listings and respond to purchase requests.</p>
+    </div>
+
+    <div class="dashboard-layout">
+
+      <aside class="dashboard-sidebar">
+        <a href="#overview">Overview</a>
+        <a href="#my-listings">My Listings</a>
+        <a href="#purchase-requests">Purchase Requests</a>
+        <a href="{{ url_for('add_listing') }}" class="sidebar-cta">+ Add Listing</a>
+      </aside>
+
+      <div class="dashboard-content">
+
+        <!-- ============ OVERVIEW / STATS ============ -->
+        <div id="overview" class="dashboard-section">
+          <div class="stat-cards">
+            <div class="stat-card">
+              <span class="stat-value">{{ stats.total_listings }}</span>
+              <span class="stat-caption">Total Listings</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">{{ stats.available_listings }}</span>
+              <span class="stat-caption">Currently Available</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">{{ stats.pending_requests }}</span>
+              <span class="stat-caption">Pending Requests</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">{{ stats.accepted_requests }}</span>
+              <span class="stat-caption">Accepted Requests</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ MY LISTINGS ============ -->
+        <div id="my-listings" class="dashboard-section">
+          <div class="dashboard-section-header">
+            <h2>My Listings</h2>
+            <a href="{{ url_for('add_listing') }}" class="btn btn-primary">+ Add Listing</a>
+          </div>
+
+          {% if listings %}
+            <div class="listing-manage-grid">
+              {% for listing in listings %}
+                <div class="listing-manage-card">
+                  <div class="listing-image"
+                       {% if listing.image_filename %}
+                       style="background-image:url('{{ url_for('static', filename='uploads/' ~ listing.image_filename) }}');"
+                       {% endif %}>
+                    {% if not listing.image_filename %}📦{% endif %}
+                  </div>
+                  <div class="listing-body">
+                    <span class="status-badge {% if listing.availability_status == 'Available' %}status-available{% else %}status-sold-out{% endif %}">
+                      {{ listing.availability_status }}
+                    </span>
+                    <h3>{{ listing.title }}</h3>
+                    <p class="listing-meta">{{ listing.category }} · {{ listing.quantity }} {{ listing.unit }} · {{ listing.location }}</p>
+                    <p class="listing-price">₹{{ "%.2f"|format(listing.price) }} / {{ listing.unit }}</p>
+
+                    <div class="listing-actions">
+                      <a href="{{ url_for('edit_listing', listing_id=listing.id) }}" class="btn btn-outline">Edit</a>
+                      <form method="POST" action="{{ url_for('delete_listing', listing_id=listing.id) }}"
+                            onsubmit="return confirm('Delete this listing? This cannot be undone.');">
+                        <button type="submit" class="btn btn-outline">Delete</button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="empty-state">
+              <span class="empty-icon">🌾</span>
+              <h3>No listings yet</h3>
+              <p>Add your first waste or by-product listing to start reaching buyers.</p>
+              <a href="{{ url_for('add_listing') }}" class="btn btn-primary">+ Add Your First Listing</a>
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- ============ PURCHASE REQUESTS ============ -->
+        <div id="purchase-requests" class="dashboard-section">
+          <div class="dashboard-section-header">
+            <h2>Purchase Requests</h2>
+          </div>
+
+          {% if requests %}
+            <div class="requests-table-wrap">
+              <table class="requests-table">
+                <thead>
+                  <tr>
+                    <th>Listing</th>
+                    <th>Buyer</th>
+                    <th>Quantity Requested</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for req in requests %}
+                    <tr>
+                      <td>{{ req.listing.title }}</td>
+                      <td>{{ req.buyer.username }}</td>
+                      <td>{{ req.requested_quantity }} {{ req.listing.unit }}</td>
+                      <td>
+                        <span class="status-badge
+                          {% if req.status == 'Pending' %}status-pending
+                          {% elif req.status == 'Accepted' %}status-accepted
+                          {% else %}status-rejected{% endif %}">
+                          {{ req.status }}
+                        </span>
+                      </td>
+                      <td>
+                        {% if req.status == 'Pending' %}
+                          <div class="request-actions">
+                            <form method="POST" action="{{ url_for('accept_request', request_id=req.id) }}">
+                              <button type="submit" class="btn btn-primary">Accept</button>
+                            </form>
+                            <form method="POST" action="{{ url_for('reject_request', request_id=req.id) }}">
+                              <button type="submit" class="btn btn-outline">Reject</button>
+                            </form>
+                          </div>
+                        {% else %}
+                          <span style="color:var(--ink-soft); font-size:0.85rem;">No action needed</span>
+                        {% endif %}
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div class="empty-state">
+              <span class="empty-icon">📭</span>
+              <h3>No purchase requests yet</h3>
+              <p>When a buyer requests one of your listings, it'll show up here for you to accept or reject.</p>
+            </div>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+# Environment & secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.Python
+*.egg-info/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Flask instance folder (contains the SQLite database — never commit real data)
+instance/
+
+# Uploaded user images (keep the folder, ignore its contents)
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Editor/OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

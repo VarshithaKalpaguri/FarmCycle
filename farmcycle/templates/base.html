@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}FarmCycle{% endblock %} | FarmCycle</title>
+
+  <!-- Google Fonts: Fraunces (organic display serif) + Work Sans (clean body) + Space Mono (data/labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('index') }}" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="30" height="30">
+            <path d="M20 4 C11 4 5 12 5 20 C13 20 20 27 20 36 C29 36 35 28 35 20 C27 20 20 13 20 4 Z"
+                  fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="logo-text">FarmCycle</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="#">Marketplace</a>
+        <a href="{{ url_for('index') }}#how-it-works">How It Works</a>
+        <a href="#">About</a>
+
+        {% if current_user.is_authenticated %}
+          <span class="nav-greeting">Hi, {{ current_user.username }}</span>
+          <a href="{{ url_for('dashboard') }}" class="btn btn-ghost">Dashboard</a>
+          <a href="{{ url_for('logout') }}" class="btn btn-primary">Logout</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="btn btn-ghost">Login</a>
+          <a href="{{ url_for('register') }}" class="btn btn-primary">Register</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="container flash-wrap">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-text">FarmCycle</span>
+        <p>Turning agricultural residue into revenue — connecting farmers with the businesses that need what they leave behind.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="#">Marketplace</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#">About</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Account</h4>
+        <a href="#">Login</a>
+        <a href="#">Register</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Waste Categories</h4>
+        <a href="#">Rice Husk</a>
+        <a href="#">Sugarcane Bagasse</a>
+        <a href="#">Crop Residue</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 FarmCycle. Built as a student portfolio project.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

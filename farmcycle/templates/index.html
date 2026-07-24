@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Agricultural Waste &amp; By-Product Marketplace</p>
+      <h1>Turn Agricultural Waste Into Opportunity</h1>
+      <p class="hero-sub">
+        FarmCycle connects farmers holding husk, bagasse, shells, and crop
+        residue with the compost makers, biomass plants, and packaging
+        businesses that turn it into something new. List what you have.
+        Find what you need.
+      </p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary btn-lg">Explore Marketplace</a>
+        <a href="#" class="btn btn-outline btn-lg">List Your Waste</a>
+      </div>
+    </div>
+
+    <!-- Signature visual: a closed loop, not a stock illustration.
+         Four stages sit on a rotating ring around a seed at the center,
+         representing the cycle the platform is named for. -->
+    <div class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 400 400" class="cycle-diagram">
+        <circle cx="200" cy="200" r="150" class="cycle-ring" fill="none"/>
+        <circle cx="200" cy="200" r="150" class="cycle-ring-dash" fill="none"/>
+
+        <g class="cycle-node" transform="translate(200,50)">
+          <circle r="34"/>
+          <text y="6">Farm</text>
+        </g>
+        <g class="cycle-node" transform="translate(350,200)">
+          <circle r="34"/>
+          <text y="6">List</text>
+        </g>
+        <g class="cycle-node" transform="translate(200,350)">
+          <circle r="34"/>
+          <text y="6">Buyer</text>
+        </g>
+        <g class="cycle-node" transform="translate(50,200)">
+          <circle r="34"/>
+          <text y="6">Reuse</text>
+        </g>
+
+        <circle cx="200" cy="200" r="26" class="cycle-seed"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="how-it-works" id="how-it-works">
+  <div class="container">
+    <p class="eyebrow center">How It Works</p>
+    <h2 class="section-title center">From the field to the next factory floor</h2>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="step-index">01</span>
+        <h3>Register</h3>
+        <p>Sign up as a Farmer to sell waste, or a Buyer to source materials for your business.</p>
+      </li>
+      <li class="step">
+        <span class="step-index">02</span>
+        <h3>List or Browse</h3>
+        <p>Farmers post what they have — category, quantity, price, location. Buyers search and filter the marketplace.</p>
+      </li>
+      <li class="step">
+        <span class="step-index">03</span>
+        <h3>Request</h3>
+        <p>A buyer sends a purchase request for the quantity they need, directly from the listing page.</p>
+      </li>
+      <li class="step">
+        <span class="step-index">04</span>
+        <h3>Accept &amp; Exchange</h3>
+        <p>The farmer accepts or rejects the request. Once accepted, both sides coordinate pickup and payment.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ BENEFITS ============ -->
+<section class="benefits">
+  <div class="container">
+    <p class="eyebrow center">Why FarmCycle</p>
+    <h2 class="section-title center">Waste has a market. We just built the storefront.</h2>
+
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">₹</div>
+        <h3>New Revenue for Farmers</h3>
+        <p>Turn residue that would otherwise be burned or dumped into a second stream of income.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">↻</div>
+        <h3>Reliable Supply for Buyers</h3>
+        <p>Compost, biomass, and packaging businesses find consistent local sources of raw material.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🌍</div>
+        <h3>Less Open Burning</h3>
+        <p>Every tonne sold instead of burned means cleaner air for the surrounding community.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <h3>Direct, No Middlemen</h3>
+        <p>Farmers and buyers negotiate and connect directly through the platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WASTE CATEGORIES ============ -->
+<section class="categories">
+  <div class="container">
+    <p class="eyebrow center">What's Listed</p>
+    <h2 class="section-title center">Common agricultural waste categories</h2>
+
+    <div class="category-grid">
+      <div class="category-card"><span class="cat-emoji">🌾</span><h4>Rice Husk</h4></div>
+      <div class="category-card"><span class="cat-emoji">🎋</span><h4>Sugarcane Bagasse</h4></div>
+      <div class="category-card"><span class="cat-emoji">🌽</span><h4>Crop Residue</h4></div>
+      <div class="category-card"><span class="cat-emoji">🥥</span><h4>Coconut Shell</h4></div>
+      <div class="category-card"><span class="cat-emoji">🥜</span><h4>Groundnut Shell</h4></div>
+      <div class="category-card"><span class="cat-emoji">🍅</span><h4>Fruit &amp; Vegetable Waste</h4></div>
+      <div class="category-card"><span class="cat-emoji">📦</span><h4>Other</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<!-- Note: demo/placeholder figures for portfolio purposes — wire these
+     to real COUNT() queries once there's live data (see README). -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat">
+        <span class="stat-number">1,200+</span>
+        <span class="stat-label">Tonnes Listed</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">350+</span>
+        <span class="stat-label">Registered Farmers</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">180+</span>
+        <span class="stat-label">Registered Buyers</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">7</span>
+        <span class="stat-label">Waste Categories</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta">
+  <div class="container">
+    <h2>Have waste to sell, or waste you need?</h2>
+    <p>Join FarmCycle and turn what's left over into what's next.</p>
+    <div class="hero-actions center">
+      <a href="#" class="btn btn-primary btn-lg">Get Started</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Add Listing{% endblock %}
+
+{% block content %}
+<section class="listing-form-page">
+  <div class="container">
+    <div class="listing-form-card">
+      <h1>Add a new listing</h1>
+      <p class="auth-subtitle">Tell buyers what you have available.</p>
+
+      <form method="POST" action="{{ url_for('add_listing') }}" enctype="multipart/form-data" novalidate>
+
+        <div class="form-group">
+          <label for="title">Product title</label>
+          <input type="text" id="title" name="title" required minlength="3"
+                 placeholder="e.g. Dry Rice Husk — 2 Tonnes"
+                 value="{{ form.get('title', '') }}">
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="category">Waste category</label>
+            <select id="category" name="category" required>
+              <option value="" disabled {% if not form.get('category') %}selected{% endif %}>Select a category</option>
+              {% for cat in categories %}
+                <option value="{{ cat }}" {% if form.get('category') == cat %}selected{% endif %}>{{ cat }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" required
+                   placeholder="e.g. Nashik, Maharashtra"
+                   value="{{ form.get('location', '') }}">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" required minlength="10"
+                    placeholder="Condition, moisture level, how it's stored, pickup details...">{{ form.get('description', '') }}</textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="quantity">Quantity available</label>
+            <input type="number" id="quantity" name="quantity" required step="0.01" min="0.01"
+                   placeholder="e.g. 2000" value="{{ form.get('quantity', '') }}">
+          </div>
+
+          <div class="form-group">
+            <label for="unit">Unit</label>
+            <select id="unit" name="unit" required>
+              <option value="" disabled {% if not form.get('unit') %}selected{% endif %}>Select a unit</option>
+              {% for u in units %}
+                <option value="{{ u }}" {% if form.get('unit') == u %}selected{% endif %}>{{ u }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="price">Price per unit (₹)</label>
+          <input type="number" id="price" name="price" required step="0.01" min="0.01"
+                 placeholder="e.g. 5.50" value="{{ form.get('price', '') }}">
+        </div>
+
+        <div class="form-group">
+          <label for="image">Photo <span style="font-weight:400;color:var(--ink-soft);">(optional, PNG/JPG/JPEG/WEBP, max 5MB)</span></label>
+          <input type="file" id="image" name="image" accept=".png,.jpg,.jpeg,.webp">
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit">Publish Listing</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

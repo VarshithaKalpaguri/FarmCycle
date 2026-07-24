@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>Welcome back</h1>
+    <p class="auth-subtitle">Log in to manage your listings or purchase requests.</p>
+
+    <form method="POST" action="{{ url_for('login') }}" novalidate>
+
+      <div class="form-group">
+        <label for="identifier">Username or email</label>
+        <input type="text" id="identifier" name="identifier" required
+               value="{{ identifier or '' }}" autocomplete="username">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password">
+      </div>
+
+      <div class="form-row-inline">
+        <label class="checkbox-inline">
+          <input type="checkbox" name="remember">
+          Remember me
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary auth-submit">Log In</button>
+    </form>
+
+    <p class="auth-switch">New to FarmCycle? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}

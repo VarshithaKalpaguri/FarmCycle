@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Edit Listing{% endblock %}
+
+{% block content %}
+<section class="listing-form-page">
+  <div class="container">
+    <div class="listing-form-card">
+      <h1>Edit listing</h1>
+      <p class="auth-subtitle">Update the details below.</p>
+
+      <form method="POST" action="{{ url_for('edit_listing', listing_id=listing.id) }}" enctype="multipart/form-data" novalidate>
+
+        <div class="form-group">
+          <label for="title">Product title</label>
+          <input type="text" id="title" name="title" required minlength="3" value="{{ listing.title }}">
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="category">Waste category</label>
+            <select id="category" name="category" required>
+              {% for cat in categories %}
+                <option value="{{ cat }}" {% if listing.category == cat %}selected{% endif %}>{{ cat }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" required value="{{ listing.location }}">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" required minlength="10">{{ listing.description }}</textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="quantity">Quantity available</label>
+            <input type="number" id="quantity" name="quantity" required step="0.01" min="0.01" value="{{ listing.quantity }}">
+          </div>
+
+          <div class="form-group">
+            <label for="unit">Unit</label>
+            <select id="unit" name="unit" required>
+              {% for u in units %}
+                <option value="{{ u }}" {% if listing.unit == u %}selected{% endif %}>{{ u }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="price">Price per unit (₹)</label>
+            <input type="number" id="price" name="price" required step="0.01" min="0.01" value="{{ listing.price }}">
+          </div>
+
+          <div class="form-group">
+            <label for="availability_status">Availability</label>
+            <select id="availability_status" name="availability_status" required>
+              <option value="Available" {% if listing.availability_status == 'Available' %}selected{% endif %}>Available</option>
+              <option value="Sold Out" {% if listing.availability_status == 'Sold Out' %}selected{% endif %}>Sold Out</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Photo</label>
+          {% if listing.image_filename %}
+            <img class="current-image-preview"
+                 src="{{ url_for('static', filename='uploads/' ~ listing.image_filename) }}" alt="Current listing photo">
+          {% endif %}
+          <input type="file" id="image" name="image" accept=".png,.jpg,.jpeg,.webp">
+          <p class="form-hint">Leave empty to keep the current photo. Uploading a new one replaces it.</p>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit">Save Changes</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
